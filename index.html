@@ -140,6 +140,7 @@ let xp=0;
 let level=1;
 let audioStarted=false;
 
+// موسيقى بسيطة تعمل بمجرد الضغط
 function startMusic(){
 if(!audioStarted){
 let context=new (window.AudioContext || window.webkitAudioContext)();
@@ -161,6 +162,7 @@ xp+=20;
 document.getElementById("xp").innerText=xp;
 document.getElementById("bar").style.width=xp+"%";
 
+// تغيير Levels متسلسل
 if(xp>=40 && level==1){
 level=2;
 document.getElementById("level").innerText="Nami 🌊";
@@ -173,6 +175,7 @@ startCountdown();
 }
 }
 
+// العد التنازلي النهائي
 function startCountdown(){
 document.getElementById("countdownScreen").classList.remove("hidden");
 let time=5;
@@ -182,7 +185,7 @@ time--;
 document.getElementById("count").innerText=time;
 
 if(navigator.vibrate){
-navigator.vibrate(200);
+navigator.vibrate(200); // اهتزاز للموبايل
 }
 
 if(time<=0){
@@ -192,6 +195,7 @@ showEnding();
 },1000);
 }
 
+// عرض النهاية
 function showEnding(){
 document.getElementById("countdownScreen").classList.add("hidden");
 document.getElementById("ending").classList.remove("hidden");
